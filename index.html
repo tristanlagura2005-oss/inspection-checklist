@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Inspection Company Comparison Chart</title>
+  <style>
+    :root{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d7dee8;
+      --header: #0b6aa9;
+      --section: #2d3e50;
+      --sectionText: #ffffff;
+      --focus: #2563eb;
+      --danger: #b91c1c;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.4;
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    header{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      box-shadow: 0 1px 0 rgba(15,23,42,.03);
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(20px, 3.6vw, 28px);
+      letter-spacing: .2px;
+    }
+
+    .subtitle{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .helper{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .controls{
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btnRow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button{
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(15,23,42,.03);
+    }
+    button:hover{ filter: brightness(.98); }
+    button:active{ transform: translateY(1px); }
+    button:focus-visible{
+      outline: 3px solid rgba(37,99,235,.25);
+      outline-offset: 2px;
+    }
+
+    .btn-primary{
+      border-color: rgba(11,106,169,.35);
+      background: linear-gradient(180deg, rgba(11,106,169,.12), rgba(11,106,169,.06));
+    }
+
+    .btn-danger{
+      border-color: rgba(185,28,28,.35);
+      background: linear-gradient(180deg, rgba(185,28,28,.12), rgba(185,28,28,.06));
+      color: #7f1d1d;
+    }
+
+    .status{
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .totals{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: min(560px, 100%);
+    }
+
+    .totalCard{
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .totalCard .name{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .totalCard .value{
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    main{
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(15,23,42,.03);
+    }
+
+    .tableWrap{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border);
+    }
+
+    table{
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead th{
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(11,106,169,.95), rgba(11,106,169,.90));
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      text-align: left;
+    }
+
+    thead th:nth-child(n+2){
+      text-align: center;
+    }
+
+    tbody td, tbody th{
+      border-top: 1px solid var(--border);
+      padding: 12px 10px;
+      vertical-align: top;
+      background: #fff;
+    }
+
+    tbody tr:nth-child(even) td.crit{
+      background: #fbfdff;
+    }
+
+    .crit{
+      width: 56%;
+      font-size: 14px;
+    }
+
+    .checkCell{
+      width: 14.666%;
+      text-align: center;
+    }
+
+    .sectionRow th{
+      background: var(--section);
+      color: var(--sectionText);
+      font-weight: 900;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      padding: 11px 10px;
+      border-top: 0;
+    }
+
+    input[type="checkbox"]{
+      width: 18px;
+      height: 18px;
+      accent-color: var(--header);
+      cursor: pointer;
+    }
+
+    .clickable{
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .notes{
+      padding: 16px 18px 18px;
+    }
+
+    .notes h2{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+
+    textarea{
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font: inherit;
+      line-height: 1.4;
+      background: #fff;
+    }
+
+    textarea:focus{
+      outline: 3px solid rgba(37,99,235,.25);
+      border-color: rgba(37,99,235,.5);
+    }
+
+    footer{
+      margin-top: 10px;
+      color: #64748b;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px){
+      .controls{ gap: 12px; }
+      .totals{ grid-template-columns: 1fr; }
+      tbody td, tbody th{ padding: 10px 10px; }
+      button{ width: 100%; }
+      .btnRow{ width: 100%; }
+    }
+
+    @media print{
+      body{ background: #fff; }
+      header, main{ box-shadow: none; }
+      button, .status{ display:none !important; }
+      .sectionRow th, thead th{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Home Inspection Company Comparison Chart</h1>
+      <p class="subtitle">Use this checklist to evaluate and compare home inspection companies</p>
+      <p class="helper">Click to check criteria for each company. Your progress is saved on this device.</p>
+
+      <div class="controls" aria-label="Controls and totals">
+        <div class="totals" role="group" aria-label="Totals">
+          <div class="totalCard">
+            <div class="name">Vcita Home Inspection</div>
+            <div class="value"><span id="total-vcita">0</span>/<span id="total-all">0</span></div>
+          </div>
+          <div class="totalCard">
+            <div class="name">Competitor B</div>
+            <div class="value"><span id="total-b">0</span>/<span id="total-all-2">0</span></div>
+          </div>
+          <div class="totalCard">
+            <div class="name">Competitor C</div>
+            <div class="value"><span id="total-c">0</span>/<span id="total-all-3">0</span></div>
+          </div>
+        </div>
+
+        <div class="btnRow">
+          <button class="btn-danger" id="clearAll" type="button">Clear all</button>
+          <button class="btn-primary" id="export" type="button">Export results</button>
+        </div>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </header>
+
+    <main>
+      <div class="tableWrap" role="region" aria-label="Comparison checklist" tabindex="0">
+        <table aria-describedby="tableHelp">
+          <thead>
+            <tr>
+              <th scope="col">Evaluation Criteria</th>
+              <th scope="col">Vcita Home Inspection</th>
+              <th scope="col">Competitor B</th>
+              <th scope="col">Competitor C</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">CREDENTIALS &amp; EXPERIENCE</th></tr>
+
+            <tr data-section="CREDENTIALS &amp; EXPERIENCE" data-crit-id="cred-1">
+              <td class="crit">Licensed and certified (ASHI, InterNACHI, or state license)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="cred-1" aria-label="Vcita Home Inspection - Licensed and certified (ASHI, InterNACHI, or state license)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="cred-1" aria-label="Competitor B - Licensed and certified (ASHI, InterNACHI, or state license)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="cred-1" aria-label="Competitor C - Licensed and certified (ASHI, InterNACHI, or state license)"></td>
+            </tr>
+            <tr data-section="CREDENTIALS &amp; EXPERIENCE" data-crit-id="cred-2">
+              <td class="crit">Years of experience / number of inspections completed</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="cred-2" aria-label="Vcita Home Inspection - Years of experience / number of inspections completed"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="cred-2" aria-label="Competitor B - Years of experience / number of inspections completed"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="cred-2" aria-label="Competitor C - Years of experience / number of inspections completed"></td>
+            </tr>
+            <tr data-section="CREDENTIALS &amp; EXPERIENCE" data-crit-id="cred-3">
+              <td class="crit">Carries E&amp;O and General Liability insurance</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="cred-3" aria-label="Vcita Home Inspection - Carries E&amp;O and General Liability insurance"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="cred-3" aria-label="Competitor B - Carries E&amp;O and General Liability insurance"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="cred-3" aria-label="Competitor C - Carries E&amp;O and General Liability insurance"></td>
+            </tr>
+            <tr data-section="CREDENTIALS &amp; EXPERIENCE" data-crit-id="cred-4">
+              <td class="crit">Specialized knowledge for your home type (age, style, systems)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="cred-4" aria-label="Vcita Home Inspection - Specialized knowledge for your home type (age, style, systems)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="cred-4" aria-label="Competitor B - Specialized knowledge for your home type (age, style, systems)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="cred-4" aria-label="Competitor C - Specialized knowledge for your home type (age, style, systems)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">REPORT QUALITY</th></tr>
+
+            <tr data-section="REPORT QUALITY" data-crit-id="report-1">
+              <td class="crit">Sample report includes clear, high-resolution photos</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="report-1" aria-label="Vcita Home Inspection - Sample report includes clear, high-resolution photos"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="report-1" aria-label="Competitor B - Sample report includes clear, high-resolution photos"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="report-1" aria-label="Competitor C - Sample report includes clear, high-resolution photos"></td>
+            </tr>
+            <tr data-section="REPORT QUALITY" data-crit-id="report-2">
+              <td class="crit">Issues categorized by severity (major, safety, maintenance)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="report-2" aria-label="Vcita Home Inspection - Issues categorized by severity (major, safety, maintenance)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="report-2" aria-label="Competitor B - Issues categorized by severity (major, safety, maintenance)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="report-2" aria-label="Competitor C - Issues categorized by severity (major, safety, maintenance)"></td>
+            </tr>
+            <tr data-section="REPORT QUALITY" data-crit-id="report-3">
+              <td class="crit">Provides actionable recommendations and next steps</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="report-3" aria-label="Vcita Home Inspection - Provides actionable recommendations and next steps"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="report-3" aria-label="Competitor B - Provides actionable recommendations and next steps"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="report-3" aria-label="Competitor C - Provides actionable recommendations and next steps"></td>
+            </tr>
+            <tr data-section="REPORT QUALITY" data-crit-id="report-4">
+              <td class="crit">Report designed for negotiations (clean summary with photos)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="report-4" aria-label="Vcita Home Inspection - Report designed for negotiations (clean summary with photos)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="report-4" aria-label="Competitor B - Report designed for negotiations (clean summary with photos)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="report-4" aria-label="Competitor C - Report designed for negotiations (clean summary with photos)"></td>
+            </tr>
+            <tr data-section="REPORT QUALITY" data-crit-id="report-5">
+              <td class="crit">Contractor-quality documentation (measurements, readings, details)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="report-5" aria-label="Vcita Home Inspection - Contractor-quality documentation (measurements, readings, details)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="report-5" aria-label="Competitor B - Contractor-quality documentation (measurements, readings, details)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="report-5" aria-label="Competitor C - Contractor-quality documentation (measurements, readings, details)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">SCOPE OF SERVICE &amp; PRICING</th></tr>
+
+            <tr data-section="SCOPE OF SERVICE &amp; PRICING" data-crit-id="scope-1">
+              <td class="crit">Covers all major systems (roof, HVAC, plumbing, electrical, structure)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="scope-1" aria-label="Vcita Home Inspection - Covers all major systems (roof, HVAC, plumbing, electrical, structure)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="scope-1" aria-label="Competitor B - Covers all major systems (roof, HVAC, plumbing, electrical, structure)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="scope-1" aria-label="Competitor C - Covers all major systems (roof, HVAC, plumbing, electrical, structure)"></td>
+            </tr>
+            <tr data-section="SCOPE OF SERVICE &amp; PRICING" data-crit-id="scope-2">
+              <td class="crit">Offers ancillary services (radon, mold, sewer scope, termite)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="scope-2" aria-label="Vcita Home Inspection - Offers ancillary services (radon, mold, sewer scope, termite)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="scope-2" aria-label="Competitor B - Offers ancillary services (radon, mold, sewer scope, termite)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="scope-2" aria-label="Competitor C - Offers ancillary services (radon, mold, sewer scope, termite)"></td>
+            </tr>
+            <tr data-section="SCOPE OF SERVICE &amp; PRICING" data-crit-id="scope-3">
+              <td class="crit">Transparent pricing based on home size/age</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="scope-3" aria-label="Vcita Home Inspection - Transparent pricing based on home size/age"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="scope-3" aria-label="Competitor B - Transparent pricing based on home size/age"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="scope-3" aria-label="Competitor C - Transparent pricing based on home size/age"></td>
+            </tr>
+            <tr data-section="SCOPE OF SERVICE &amp; PRICING" data-crit-id="scope-4">
+              <td class="crit">Good value for price (not just cheapest option)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="scope-4" aria-label="Vcita Home Inspection - Good value for price (not just cheapest option)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="scope-4" aria-label="Competitor B - Good value for price (not just cheapest option)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="scope-4" aria-label="Competitor C - Good value for price (not just cheapest option)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">TECHNOLOGY &amp; TOOLS</th></tr>
+
+            <tr data-section="TECHNOLOGY &amp; TOOLS" data-crit-id="tech-1">
+              <td class="crit">Uses advanced tools (infrared camera, moisture meters, drones)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="tech-1" aria-label="Vcita Home Inspection - Uses advanced tools (infrared camera, moisture meters, drones)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="tech-1" aria-label="Competitor B - Uses advanced tools (infrared camera, moisture meters, drones)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="tech-1" aria-label="Competitor C - Uses advanced tools (infrared camera, moisture meters, drones)"></td>
+            </tr>
+            <tr data-section="TECHNOLOGY &amp; TOOLS" data-crit-id="tech-2">
+              <td class="crit">Digital report delivery (within 24-48 hours)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="tech-2" aria-label="Vcita Home Inspection - Digital report delivery (within 24-48 hours)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="tech-2" aria-label="Competitor B - Digital report delivery (within 24-48 hours)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="tech-2" aria-label="Competitor C - Digital report delivery (within 24-48 hours)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">COMMUNICATION &amp; CUSTOMER SERVICE</th></tr>
+
+            <tr data-section="COMMUNICATION &amp; CUSTOMER SERVICE" data-crit-id="comm-1">
+              <td class="crit">Inspector teaches and explains (not just scares or overwhelms)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="comm-1" aria-label="Vcita Home Inspection - Inspector teaches and explains (not just scares or overwhelms)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="comm-1" aria-label="Competitor B - Inspector teaches and explains (not just scares or overwhelms)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="comm-1" aria-label="Competitor C - Inspector teaches and explains (not just scares or overwhelms)"></td>
+            </tr>
+            <tr data-section="COMMUNICATION &amp; CUSTOMER SERVICE" data-crit-id="comm-2">
+              <td class="crit">Allows you to attend inspection and ask questions</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="comm-2" aria-label="Vcita Home Inspection - Allows you to attend inspection and ask questions"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="comm-2" aria-label="Competitor B - Allows you to attend inspection and ask questions"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="comm-2" aria-label="Competitor C - Allows you to attend inspection and ask questions"></td>
+            </tr>
+            <tr data-section="COMMUNICATION &amp; CUSTOMER SERVICE" data-crit-id="comm-3">
+              <td class="crit">Available for follow-up questions after report delivery</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="comm-3" aria-label="Vcita Home Inspection - Available for follow-up questions after report delivery"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="comm-3" aria-label="Competitor B - Available for follow-up questions after report delivery"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="comm-3" aria-label="Competitor C - Available for follow-up questions after report delivery"></td>
+            </tr>
+            <tr data-section="COMMUNICATION &amp; CUSTOMER SERVICE" data-crit-id="comm-4">
+              <td class="crit">Easy online booking and reliable scheduling</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="comm-4" aria-label="Vcita Home Inspection - Easy online booking and reliable scheduling"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="comm-4" aria-label="Competitor B - Easy online booking and reliable scheduling"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="comm-4" aria-label="Competitor C - Easy online booking and reliable scheduling"></td>
+            </tr>
+            <tr data-section="COMMUNICATION &amp; CUSTOMER SERVICE" data-crit-id="comm-5">
+              <td class="crit">Professional conduct during inspection (respectful, clean, safe)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="comm-5" aria-label="Vcita Home Inspection - Professional conduct during inspection (respectful, clean, safe)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="comm-5" aria-label="Competitor B - Professional conduct during inspection (respectful, clean, safe)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="comm-5" aria-label="Competitor C - Professional conduct during inspection (respectful, clean, safe)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">THOROUGHNESS &amp; STANDARDS</th></tr>
+
+            <tr data-section="THOROUGHNESS &amp; STANDARDS" data-crit-id="thorough-1">
+              <td class="crit">Spends appropriate time on-site (doesn't rush)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="thorough-1" aria-label="Vcita Home Inspection - Spends appropriate time on-site (doesn't rush)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="thorough-1" aria-label="Competitor B - Spends appropriate time on-site (doesn't rush)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="thorough-1" aria-label="Competitor C - Spends appropriate time on-site (doesn't rush)"></td>
+            </tr>
+            <tr data-section="THOROUGHNESS &amp; STANDARDS" data-crit-id="thorough-2">
+              <td class="crit">Follows published Standards of Practice and Code of Ethics</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="thorough-2" aria-label="Vcita Home Inspection - Follows published Standards of Practice and Code of Ethics"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="thorough-2" aria-label="Competitor B - Follows published Standards of Practice and Code of Ethics"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="thorough-2" aria-label="Competitor C - Follows published Standards of Practice and Code of Ethics"></td>
+            </tr>
+            <tr data-section="THOROUGHNESS &amp; STANDARDS" data-crit-id="thorough-3">
+              <td class="crit">Provides practical, prioritized guidance (urgent vs. maintenance)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="thorough-3" aria-label="Vcita Home Inspection - Provides practical, prioritized guidance (urgent vs. maintenance)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="thorough-3" aria-label="Competitor B - Provides practical, prioritized guidance (urgent vs. maintenance)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="thorough-3" aria-label="Competitor C - Provides practical, prioritized guidance (urgent vs. maintenance)"></td>
+            </tr>
+
+            <tr class="sectionRow"><th colspan="4" scope="colgroup">REPUTATION &amp; PROTECTION</th></tr>
+
+            <tr data-section="REPUTATION &amp; PROTECTION" data-crit-id="rep-1">
+              <td class="crit">Strong online reviews (Google, Yelp, third-party sites)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="rep-1" aria-label="Vcita Home Inspection - Strong online reviews (Google, Yelp, third-party sites)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="rep-1" aria-label="Competitor B - Strong online reviews (Google, Yelp, third-party sites)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="rep-1" aria-label="Competitor C - Strong online reviews (Google, Yelp, third-party sites)"></td>
+            </tr>
+            <tr data-section="REPUTATION &amp; PROTECTION" data-crit-id="rep-2">
+              <td class="crit">Clear inspection agreement with transparent limitations</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="rep-2" aria-label="Vcita Home Inspection - Clear inspection agreement with transparent limitations"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="rep-2" aria-label="Competitor B - Clear inspection agreement with transparent limitations"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="rep-2" aria-label="Competitor C - Clear inspection agreement with transparent limitations"></td>
+            </tr>
+            <tr data-section="REPUTATION &amp; PROTECTION" data-crit-id="rep-3">
+              <td class="crit">Offers warranty or guarantee (if applicable)</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="rep-3" aria-label="Vcita Home Inspection - Offers warranty or guarantee (if applicable)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="rep-3" aria-label="Competitor B - Offers warranty or guarantee (if applicable)"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="rep-3" aria-label="Competitor C - Offers warranty or guarantee (if applicable)"></td>
+            </tr>
+            <tr data-section="REPUTATION &amp; PROTECTION" data-crit-id="rep-4">
+              <td class="crit">Team depth for urgent timelines or reschedules</td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="vcita" data-crit-id="rep-4" aria-label="Vcita Home Inspection - Team depth for urgent timelines or reschedules"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="b" data-crit-id="rep-4" aria-label="Competitor B - Team depth for urgent timelines or reschedules"></td>
+              <td class="checkCell clickable" data-toggle><input type="checkbox" data-company="c" data-crit-id="rep-4" aria-label="Competitor C - Team depth for urgent timelines or reschedules"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="tableHelp" class="helper" style="padding: 10px 12px; border-top: 1px solid var(--border);">
+          Tip: On smaller screens, swipe horizontally to see all company columns.
+        </div>
+      </div>
+
+      <section class="notes" aria-label="Additional Notes & Observations">
+        <h2>Additional Notes &amp; Observations</h2>
+        <textarea id="notes" placeholder="Write any notes you want to save with this comparison..."></textarea>
+      </section>
+    </main>
+
+    <footer>
+      Autosaved locally in your browser. No data is uploaded.
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      'use strict';
+
+      const STORAGE_KEY = 'homeInspectionCompanyComparisonChart.v1';
+      const statusEl = document.getElementById('status');
+      const notesEl = document.getElementById('notes');
+
+      const totalsEls = {
+        vcita: document.getElementById('total-vcita'),
+        b: document.getElementById('total-b'),
+        c: document.getElementById('total-c')
+      };
+      const totalAllEls = [
+        document.getElementById('total-all'),
+        document.getElementById('total-all-2'),
+        document.getElementById('total-all-3')
+      ];
+
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-company][data-crit-id]'));
+      const criteriaRows = Array.from(document.querySelectorAll('tbody tr[data-crit-id]'));
+      const totalCriteria = criteriaRows.length;
+      totalAllEls.forEach(el => el.textContent = String(totalCriteria));
+
+      const companies = [
+        { key: 'vcita', label: 'Vcita Home Inspection' },
+        { key: 'b', label: 'Competitor B' },
+        { key: 'c', label: 'Competitor C' }
+      ];
+
+      function safeParse(jsonStr){
+        try { return JSON.parse(jsonStr); } catch { return null; }
+      }
+
+      function loadState(){
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? safeParse(raw) : null;
+        return parsed && typeof parsed === 'object' ? parsed : { checks: {}, notes: '' };
+      }
+
+      function saveState(state){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function getCriterionTextById(critId){
+        const row = document.querySelector(`tbody tr[data-crit-id="${cssEscape(critId)}"]`);
+        if (!row) return '';
+        const cell = row.querySelector('td.crit');
+        return cell ? cell.textContent.trim() : '';
+      }
+
+      function cssEscape(str){
+        // Minimal escape for attribute selectors.
+        return String(str).replace(/\\/g, '\\\\').replace(/\"/g, '\\"');
+      }
+
+      function computeTotals(){
+        const totals = { vcita: 0, b: 0, c: 0 };
+        for (const cb of checkboxes){
+          if (cb.checked) totals[cb.dataset.company]++;
+        }
+        return totals;
+      }
+
+      function renderTotals(){
+        const totals = computeTotals();
+        totalsEls.vcita.textContent = String(totals.vcita);
+        totalsEls.b.textContent = String(totals.b);
+        totalsEls.c.textContent = String(totals.c);
+      }
+
+      function setStatus(msg, tone){
+        statusEl.textContent = msg;
+        statusEl.style.color = tone === 'error' ? 'var(--danger)' : 'var(--muted)';
+      }
+
+      function hydrateFromState(){
+        const state = loadState();
+        // Checkboxes
+        for (const cb of checkboxes){
+          const company = cb.dataset.company;
+          const critId = cb.dataset.critId;
+          cb.checked = Boolean(state.checks?.[company]?.[critId]);
+        }
+        // Notes
+        notesEl.value = typeof state.notes === 'string' ? state.notes : '';
+        renderTotals();
+      }
+
+      function persistCheckbox(cb){
+        const company = cb.dataset.company;
+        const critId = cb.dataset.critId;
+        const state = loadState();
+        state.checks ||= {};
+        state.checks[company] ||= {};
+        state.checks[company][critId] = cb.checked;
+        saveState(state);
+      }
+
+      // Make cells clickable (bigger target) without double-toggling when clicking checkbox itself.
+      document.addEventListener('click', (e) => {
+        const cell = e.target.closest('[data-toggle]');
+        if (!cell) return;
+        const input = cell.querySelector('input[type="checkbox"]');
+        if (!input) return;
+
+        // If click originated on the checkbox itself, let default happen.
+        if (e.target === input) return;
+        input.checked = !input.checked;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target;
+        if (!(cb instanceof HTMLInputElement) || cb.type !== 'checkbox') return;
+        if (!cb.dataset.company || !cb.dataset.critId) return;
+
+        persistCheckbox(cb);
+        renderTotals();
+        setStatus('Saved.', 'ok');
+      });
+
+      // Notes autosave (debounced)
+      let notesTimer = null;
+      notesEl.addEventListener('input', () => {
+        window.clearTimeout(notesTimer);
+        notesTimer = window.setTimeout(() => {
+          const state = loadState();
+          state.notes = notesEl.value;
+          saveState(state);
+          setStatus('Saved notes.', 'ok');
+        }, 250);
+      });
+
+      document.getElementById('clearAll').addEventListener('click', () => {
+        const state = loadState();
+        const anyChecked = checkboxes.some(cb => cb.checked);
+        const anyNotes = (state.notes || '').trim().length > 0;
+
+        if ((anyChecked || anyNotes) && !confirm('Clear all checkboxes and notes?')) return;
+
+        localStorage.removeItem(STORAGE_KEY);
+        for (const cb of checkboxes) cb.checked = false;
+        notesEl.value = '';
+        renderTotals();
+        setStatus('Cleared.', 'ok');
+      });
+
+      async function copyToClipboard(text){
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (!ok) throw new Error('Copy failed');
+      }
+
+      function buildExportText(){
+        const totals = computeTotals();
+        const state = loadState();
+
+        // Map criterion ids to section headings + text (from DOM so it stays exact)
+        const critMeta = criteriaRows.map(row => {
+          const id = row.dataset.critId;
+          const section = row.dataset.section || '';
+          const text = row.querySelector('td.crit')?.textContent.trim() || '';
+          return { id, section, text };
+        });
+
+        function checkedCriteria(companyKey){
+          const checked = [];
+          for (const meta of critMeta){
+            const isChecked = Boolean(state.checks?.[companyKey]?.[meta.id]);
+            if (isChecked) checked.push(meta);
+          }
+          return checked;
+        }
+
+        const lines = [];
+        lines.push('Home Inspection Company Comparison Chart - Results');
+        lines.push(`Exported: ${new Date().toLocaleString()}`);
+        lines.push('');
+        lines.push('Totals:');
+        lines.push(`- Vcita Home Inspection: ${totals.vcita}/${totalCriteria}`);
+        lines.push(`- Competitor B: ${totals.b}/${totalCriteria}`);
+        lines.push(`- Competitor C: ${totals.c}/${totalCriteria}`);
+        lines.push('');
+
+        for (const company of companies){
+          const items = checkedCriteria(company.key);
+          lines.push(`${company.label} - Checked criteria:`);
+          if (!items.length){
+            lines.push('- (none)');
+          } else {
+            // Group by section while keeping order
+            let currentSection = null;
+            for (const item of items){
+              if (item.section && item.section !== currentSection){
+                currentSection = item.section;
+                lines.push(`- ${currentSection}`);
+              }
+              lines.push(`  - ${item.text}`);
+            }
+          }
+          lines.push('');
+        }
+
+        lines.push('Additional Notes & Observations:');
+        const notes = (state.notes || '').trim();
+        lines.push(notes.length ? notes : '(none)');
+        lines.push('');
+        return lines.join('\n');
+      }
+
+      document.getElementById('export').addEventListener('click', async () => {
+        try{
+          const text = buildExportText();
+          await copyToClipboard(text);
+          setStatus('Export copied to clipboard.', 'ok');
+        } catch(err){
+          console.error(err);
+          setStatus('Could not copy to clipboard. Try a different browser or permissions setting.', 'error');
+        }
+      });
+
+      // Initial load
+      hydrateFromState();
+      setStatus('Ready.', 'ok');
+    })();
+  </script>
+</body>
+</html>
